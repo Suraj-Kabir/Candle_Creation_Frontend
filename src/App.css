@@ -1,0 +1,63 @@
+.navbar-container>li:nth-child(3)>a {
+  position: relative;
+}
+
+.navbar-container>li:nth-child(3)>a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  height: 2px;
+  width: 100%;
+  background-color: #ffffff;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 250ms ease;
+}
+
+.navbar-container>li:nth-child(3)>a:hover::after,
+.navbar-container>li:nth-child(3)>a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+
+
+
+.swiper {
+  width: 100%;
+  height: 100%;
+}
+
+
+
+.swiper-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.swiper {
+  width: 100%;
+  height: 500px;
+  margin: 20px auto;
+}
+
+.swiper-button-next,
+.swiper-button-prev {
+  color: rgb(48, 48, 48) !important;           /* icon color */
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+  font-size: 12px !important;
+}
+
+
+
+.swiper-button-next:after,
+.swiper-button-prev:after {
+  font-size: 10px !important;        /* arrow size */
+  font-weight: bold;
+}
+
+
