@@ -40,6 +40,7 @@ const Footer = () => {
             <a href="#" className="hover:text-gray-400 transition">
               Candles
             </a>
+                  <a href="/collection">Our Story</a>
             <a href="#" className="hover:text-gray-400 transition">
            Terms & Conditions
             </a>

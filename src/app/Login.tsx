@@ -1,12 +1,17 @@
 import { Link } from "react-router-dom";
 import Logo from "../assets/Black_Logo.png";
-import { userRegister } from "../service/auth.service";
+import { userLogin } from "../service/auth.service";
+import { useState } from "react";
 const Login = () => {
-  const Login = async (data: any) => {
-    const res = await userRegister(data);
-    console.log("otpSend", res)
+  const [loginData, setLoginData] = useState({
+    email: "",
+  });
+
+  const Login = async () => {
+    console.log(loginData);
+    const res = await userLogin(loginData);
+    console.log("data", res);
   };
-  const email = "surajkabir243@gmail.com"
   return (
     <section className=" text-white bg-gray-50 h-screen flex justify-center items-center">
       <div className="bg-white shadow-[0px_0px_5px_0px_#00000024] w-[500px] p-10 box-border rounded-lg">
@@ -17,13 +22,14 @@ const Login = () => {
           <h1 className="text-black text-2xl font-bold mb-4">Login</h1>
           <p className="mb-4">Choose how you'd like to logwin</p>
           <input
+            onChange={(e) => setLoginData({ email: e.target.value })}
             type="text"
             placeholder="Email"
             className="border border-gray-300 w-full box-border px-5 py-2"
           />
           <Link
-            to={`../verify-otp`}
-            onClick={()=>Login(email)}
+            to={`../verify-otp/${loginData.email}`}
+            onClick={Login}
             className="block w-full px-5 py-2 border border-gray-300 text-m font-semibold cursor-pointer
             text-center
                     bg-gray-50"

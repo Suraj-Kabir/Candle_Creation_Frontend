@@ -1,7 +1,7 @@
 import Herosection from "../components/Herosection";
 import Bestseller from "../components/Bestseller";
 import SocialPage from "../components/SocialPage";
-import NewSection from "../components/NewSection";
+
 
 const Home = () => {
   return (

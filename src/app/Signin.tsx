@@ -2,39 +2,73 @@ import { Link, useNavigate } from "react-router-dom";
 import Logo from "../assets/Black_Logo.png";
 import { useState } from "react";
 import { userRegister } from "../service/auth.service";
+import { useDispatch } from "react-redux";
+import { tempStoreRegisterData } from "../store/Reducers/UserSlice";
 
 const Signin = () => {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
 
   const [loading, setLoading] = useState(false);
 
-  const [regitser, setRegitser] = useState({
+  const [registser, setRegistser] = useState({
     firstName: "",
     lastName: "",
     phone: "",
     email: "",
+    purpose: "SIGNUP",
   });
 
   const handleInputChange = (e: any) => {
     const { name, value } = e.target;
-    setRegitser({
-      ...regitser,
+    setRegistser({
+      ...registser,
       [name]: value,
     });
   };
 
   const handleSubmit = async () => {
+    // if (registser.firstName === "") {
+    //   alert("Please fill firstName ");
+
+    //   return;
+    // }
+    // if (registser.lastName === "") {
+    //   alert("Please fill lastName ");
+    //   return;
+    // }
+    // if (registser.phone === "") {
+    //   alert("Please fill Phone ");
+    //   return;
+    // }
+    // if (registser.email === "") {
+    //   alert("Please fill Email ");
+    //   return;
+    // }
+
+    //   {
+    //   "sucess": true,
+    //   "message": "Otp sent to anilawasthi@gmail.com",
+    //   "data": {
+    //       "firstName": "Suraj",
+    //       "lastName": "Kabir",
+    //       "email": "anilawasthi@gmail.com",
+    //       "phone": "9795048318",
+    //       "purpose": "SIGNUP"
+    //   }
+    //  }
+
     setLoading(true);
     try {
-      const res = await userRegister(regitser);
-
-      if(res?.success === false){
+      const res = await userRegister(registser);
+      if (res?.success === false) {
         alert(res?.message || "Registration failed");
         return;
       }
-      console.log("user regitser data", res);
-      localStorage.setItem("temp", JSON.stringify(res));
-      navigate("../verify-otp");
+
+      console.log("res", res.email);
+      dispatch(tempStoreRegisterData(res?.data));
+      navigate("../verify-otp", { replace: true });
     } catch (error) {
       console.error("Registration error:", error);
     } finally {

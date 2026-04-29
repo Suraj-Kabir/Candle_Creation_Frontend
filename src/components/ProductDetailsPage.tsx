@@ -10,11 +10,15 @@ const ProductDetailsPage = () => {
             {Array(4)
               .fill(0)
               .map((item: any) => (
-                <img
+                <div key={item}> 
+                  <img
+              
                   src="https://www.misa.in/cdn/shop/files/Sacred-Sanctuary_1_460x.jpg?v=1723101171"
                   alt="product image"
                   className="w-12 h-18 object-cover rounded-md"
                 />
+                </div>
+               
               ))}
           </div>
           <div className="flex-1 overflow-hidden h-[600px] px-4 ">

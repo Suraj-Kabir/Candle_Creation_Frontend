@@ -3,9 +3,9 @@ import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
 import { Navigation } from "swiper/modules";
-import { GiCandleFlame, GiDelicatePerfume } from "react-icons/gi";
+import { GiDelicatePerfume } from "react-icons/gi";
 import { Link } from "react-router-dom";
-export default function App() {
+export default function NewSection() {
   return (
     <>
       <div className="flex justify-center items-center text-2xl gap-2 py-10">
@@ -38,7 +38,7 @@ export default function App() {
 
             <div className="absolute inset-0 bg-black/10 group-hover:bg-black/30 transition-colors duration-500">
               <div className="flex justify-center items-center h-full overflow-hidden">
-                <h1 className="text-white text-2xl transform translate-y-6 opcity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+                <h1 className="text-white text-2xl transform translate-y-6 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
                   Collection Name
                 </h1>
               </div>
@@ -60,7 +60,7 @@ export default function App() {
 
             <div className="absolute inset-0 bg-black/10 group-hover:bg-black/30 transition-colors duration-500">
               <div className="flex justify-center items-center h-full overflow-hidden">
-                <h1 className="text-white text-2xl transform translate-y-6 opcity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+                <h1 className="text-white text-2xl transform translate-y-6 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
                   Collection Name
                 </h1>
               </div>
@@ -82,7 +82,7 @@ export default function App() {
 
             <div className="absolute inset-0 bg-black/10 group-hover:bg-black/30 transition-colors duration-500">
               <div className="flex justify-center items-center h-full overflow-hidden">
-                <h1 className="text-white text-2xl transform translate-y-6 opcity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+                <h1 className="text-white text-2xl transform translate-y-6 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
                   Collection Name
                 </h1>
               </div>
@@ -104,7 +104,7 @@ export default function App() {
 
             <div className="absolute inset-0 bg-black/10 group-hover:bg-black/30 transition-colors duration-500">
               <div className="flex justify-center items-center h-full overflow-hidden">
-                <h1 className="text-white text-2xl transform translate-y-6 opcity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+                <h1 className="text-white text-2xl transform translate-y-6 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
                   Collection Name
                 </h1>
               </div>
